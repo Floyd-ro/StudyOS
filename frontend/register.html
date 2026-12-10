@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | StudyOS</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <section class="auth-card">
+            <a href="index.html" class="logo">Study<span>OS.</span></a>
+
+            <p class="eyebrow">GET STARTED</p>
+            <h1>Create your account</h1>
+            <p class="subtitle">Build better study habits with StudyOS.</p>
+
+            <div id="message" class="message"></div>
+
+            <button
+                type="button"
+                id="googleLoginButton"
+                class="auth-button google-button"
+            >
+                <span class="google-icon">G</span>
+                Continue with Google
+            </button>
+
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <form id="registerForm">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Choose a username"
+                    minlength="3"
+                    maxlength="50"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        required
+                    >
+                    <button type="button" class="toggle-password" data-target="password">
+                        Show
+                    </button>
+                </div>
+
+                <button type="submit" id="submitButton" class="auth-button">
+                    Create Account
+                </button>
+            </form>
+
+            <p class="auth-footer">
+                Already have an account?
+                <a href="login.html">Sign in</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

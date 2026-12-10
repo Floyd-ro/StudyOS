@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyOS | Your Study Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/notifications.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <h2 class="logo">Study<span>OS.</span></h2>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#tasksSection">My Tasks</a>
+            <a href="#subjectAnalytics">Subjects</a>
+            <a href="#statsSection">Study Analytics</a>
+            <a href="#deadlinesSection">Deadlines</a>
+            <a href="#settingsSection">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>YOUR PERSONAL STUDY SPACE</p>
+            <h3>Stay focused. Keep growing.</h3>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">YOUR LEARNING SPACE</p>
+                <h1 id="greeting">Welcome!</h1>
+                <p>Welcome to your personalized study dashboard.</p>
+            </div>
+
+            <div class="profile-avatar" id="profileAvatar">S</div>
+
+        </header>
+
+        <div class="account-bar">
+            <span id="accountName">Loading account...</span>
+            <button id="logoutButton">Log Out</button>
+        </div>
+
+
+        <!-- WELCOME CARD -->
+
+        <section class="welcome-card">
+
+            <div>
+                <p class="eyebrow">STUDYOS OVERVIEW</p>
+                <h2>Make today count.</h2>
+
+                <p>
+                    Organize your tasks, track your progress
+                    and stay on top of your goals.
+                </p>
+            </div>
+
+            <div class="welcome-icon">✦</div>
+
+        </section>
+
+
+        <!-- OVERVIEW STATISTICS -->
+
+        <section class="stats-grid" id="statsSection">
+
+            <div class="stat-card">
+                <p>Total Tasks</p>
+                <h2 id="totalTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed</p>
+                <h2 id="completedTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending</p>
+                <h2 id="pendingTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Progress</p>
+                <h2 id="progress">0%</h2>
+            </div>
+
+        </section>
+
+
+        <!-- STUDY ANALYTICS -->
+
+        <section class="analytics-section" id="analyticsSection">
+
+            <div class="analytics-heading">
+                <p class="eyebrow">UNDERSTAND YOUR PROGRESS</p>
+                <h2>Study Analytics</h2>
+                <p>Your study activity, summarized.</p>
+            </div>
+
+            <div class="analytics-summary-grid">
+
+                <div class="analytics-card study-time-card">
+                    <div class="analytics-card-top">
+                        <span class="analytics-icon">◷</span>
+                        <span class="analytics-label">TOTAL STUDY TIME</span>
+                    </div>
+
+                    <h2 id="totalStudyHours">0h 0m</h2>
+
+                    <p>Estimated time across all your tasks</p>
+                </div>
+
+                <div class="analytics-card completion-card">
+                    <div class="analytics-card-top">
+                        <span class="analytics-icon">✓</span>
+                        <span class="analytics-label">COMPLETION RATE</span>
+                    </div>
+
+                    <h2 id="completionRate">0%</h2>
+
+                    <p id="completionDescription">
+                        Complete tasks to build your progress.
+                    </p>
+
+                    <div class="progress-track">
+                        <div
+                            class="progress-fill"
+                            id="completionProgressBar"
+                            style="width: 0%">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="analytics-grid">
+
+                <!-- SUBJECT ANALYTICS -->
+
+                <div class="content-card analytics-panel"
+                     id="subjectAnalytics">
+
+                    <div class="analytics-panel-heading">
+                        <div>
+                            <p class="eyebrow">SUBJECT BREAKDOWN</p>
+                            <h3>Tasks by Subject</h3>
+                        </div>
+                    </div>
+
+                    <div id="subjectChart" class="distribution-list">
+                        <p class="empty-state">
+                            Loading subject analytics...
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- DIFFICULTY ANALYTICS -->
+
+                <div class="content-card analytics-panel">
+
+                    <div class="analytics-panel-heading">
+                        <div>
+                            <p class="eyebrow">TASK COMPLEXITY</p>
+                            <h3>Difficulty Breakdown</h3>
+                        </div>
+                    </div>
+
+                    <div id="difficultyChart" class="distribution-list">
+                        <p class="empty-state">
+                            Loading difficulty analytics...
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COMPLETION ANALYTICS -->
+
+            <div class="content-card completion-panel">
+
+                <div class="analytics-panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PERFORMANCE</p>
+                        <h3>Task Completion</h3>
+                    </div>
+                </div>
+
+                <div class="completion-breakdown">
+
+                    <div class="completion-item">
+                        <span class="completion-dot completed-dot"></span>
+
+                        <div>
+                            <p>Completed Tasks</p>
+                            <h3 id="analyticsCompleted">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="completion-item">
+                        <span class="completion-dot pending-dot"></span>
+
+                        <div>
+                            <p>Pending Tasks</p>
+                            <h3 id="analyticsPending">0</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="completion-bar">
+                    <div
+                        class="completion-bar-done"
+                        id="completedBar"
+                        style="width: 0%">
+                    </div>
+
+                    <div
+                        class="completion-bar-pending"
+                        id="pendingBar"
+                        style="width: 100%">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- PERSONALIZED INSIGHTS -->
+
+            <div class="content-card insights-panel">
+
+                <div class="analytics-panel-heading">
+                    <div>
+                        <p class="eyebrow">PERSONALIZED SUMMARY</p>
+                        <h3>Your Study Insights</h3>
+                    </div>
+                </div>
+
+                <div id="productivityInsights" class="insights-list">
+                    <p class="empty-state">
+                        Preparing your insights...
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DEADLINE MANAGEMENT -->
+
+        <section class="deadline-section" id="deadlinesSection">
+
+            <div class="analytics-heading">
+                <p class="eyebrow">PLAN WHAT MATTERS</p>
+                <h2>Deadlines & Smart Priorities</h2>
+                <p>See what needs attention and decide what to study next.</p>
+            </div>
+
+            <div class="deadline-summary-grid">
+
+                <div class="deadline-summary-card overdue-summary">
+                    <p>OVERDUE</p>
+                    <h3 id="overdueCount">0</h3>
+                </div>
+
+                <div class="deadline-summary-card today-summary">
+                    <p>DUE TODAY</p>
+                    <h3 id="dueTodayCount">0</h3>
+                </div>
+
+                <div class="deadline-summary-card upcoming-summary">
+                    <p>DUE IN 7 DAYS</p>
+                    <h3 id="upcomingCount">0</h3>
+                </div>
+
+            </div>
+
+            <div class="deadline-content-grid">
+
+                <div class="content-card deadline-panel">
+                    <div class="analytics-panel-heading">
+                        <div>
+                            <p class="eyebrow">NEXT UP</p>
+                            <h3>Upcoming Deadlines</h3>
+                        </div>
+                    </div>
+
+                    <div id="upcomingDeadlines" class="deadline-list">
+                        <p class="empty-state">Loading deadlines...</p>
+                    </div>
+                </div>
+
+                <div class="content-card priority-panel">
+                    <div class="analytics-panel-heading">
+                        <div>
+                            <p class="eyebrow">YOUR NEXT MOVES</p>
+                            <h3>Smart Study Priorities</h3>
+                        </div>
+                    </div>
+
+                    <div id="priorityRecommendations" class="priority-list">
+                        <p class="empty-state">Preparing recommendations...</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASK MANAGEMENT -->
+
+        <section class="content-card" id="tasksSection">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR WORKLOAD</p>
+                    <h2>Your study tasks</h2>
+                </div>
+
+                <button id="addTaskButton">+ Add Task</button>
+
+            </div>
+
+            <div class="task-controls">
+
+                <input
+                    type="search"
+                    id="taskSearch"
+                    placeholder="Search tasks..."
+                    aria-label="Search tasks"
+                >
+
+                <select id="taskFilter" aria-label="Filter tasks">
+                    <option value="all">All Tasks</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+            </div>
+
+            <div id="taskMessage"
+                 class="task-message"
+                 role="status"
+                 hidden>
+            </div>
+
+            <div id="taskList" class="task-list">
+                <p class="empty-state">Loading your tasks...</p>
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+
+        <section class="settings-section" id="settingsSection">
+
+            <div class="analytics-heading">
+                <p class="eyebrow">MAKE STUDYOS YOUR OWN</p>
+                <h2>Settings & Personalization</h2>
+                <p>Manage your account, appearance and preferences.</p>
+            </div>
+
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <div class="content-card settings-card">
+
+                <div class="analytics-panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PROFILE</p>
+                        <h3>Account Information</h3>
+                    </div>
+                </div>
+
+                <div class="settings-account-grid">
+
+                    <!-- EDIT USERNAME -->
+
+                    <div class="settings-field">
+                        <label for="settingsUsernameInput">Username</label>
+
+                        <div class="username-edit-row">
+                            <input
+                                type="text"
+                                id="settingsUsernameInput"
+                                minlength="3"
+                                maxlength="50"
+                                autocomplete="username"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="saveUsernameButton"
+                                class="primary-button"
+                            >
+                                Update
+                            </button>
+                        </div>
+
+                        <p
+                            id="usernameMessage"
+                            class="settings-message"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Email Address</label>
+                        <p id="settingsEmail">Loading...</p>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Account Created</label>
+                        <p id="settingsCreatedAt">Loading...</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPEARANCE SETTINGS -->
+
+            <div class="content-card settings-card">
+
+                <div class="analytics-panel-heading">
+                    <div>
+                        <p class="eyebrow">VISUAL EXPERIENCE</p>
+                        <h3>Appearance</h3>
+                    </div>
+                </div>
+
+                <div class="settings-option">
+
+                    <div>
+                        <h4>Theme</h4>
+                        <p>Choose how StudyOS looks on your device.</p>
+                    </div>
+
+                    <select id="themePreference"
+                            aria-label="Choose appearance theme">
+
+                        <option value="light">Light Mode</option>
+                        <option value="dark">Dark Mode</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- NOTIFICATION SETTINGS -->
+
+            <div class="content-card settings-card">
+
+                <div class="analytics-panel-heading">
+                    <div>
+                        <p class="eyebrow">STAY INFORMED</p>
+                        <h3>Notification Preferences</h3>
+                    </div>
+                </div>
+
+                <div class="settings-option">
+
+                    <div>
+                        <h4>Browser Notifications</h4>
+                        <p>
+                            Receive study reminders and deadline alerts
+                            while StudyOS is open.
+                        </p>
+                    </div>
+
+                    <label class="settings-toggle"
+                           for="notificationPreference">
+
+                        <input
+                            type="checkbox"
+                            id="notificationPreference"
+                        >
+
+                        <span>Enable notifications</span>
+
+                    </label>
+
+                </div>
+
+                <p class="settings-note">
+                    Browser permission is also required for notifications
+                    to appear. You can manage that permission in your browser.
+                </p>
+
+            </div>
+
+
+            <!-- SAVE SETTINGS -->
+
+            <div class="settings-actions">
+
+                <p id="settingsMessage"
+                   class="settings-message"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+                <button type="button"
+                        id="saveSettingsButton"
+                        class="primary-button">
+                    Save Settings
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- TASK MODAL -->
+
+    <div class="modal-overlay" id="taskModal" hidden>
+
+        <section class="task-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="modalTitle">
+
+            <div class="modal-heading">
+
+                <h2 id="modalTitle">Add a study task</h2>
+
+                <button type="button"
+                        id="closeModalButton"
+                        class="close-modal"
+                        aria-label="Close">×</button>
+
+            </div>
+
+            <form id="taskForm">
+
+                <label for="taskName">Task name</label>
+
+                <input
+                    type="text"
+                    id="taskName"
+                    maxlength="255"
+                    placeholder="e.g. Revise Electrochemistry"
+                    required
+                >
+
+                <label for="taskSubject">Subject</label>
+
+                <select id="taskSubject" required>
+                    <option value="">Select a subject</option>
+                    <option>Physics</option>
+                    <option>Chemistry</option>
+                    <option>Mathematics</option>
+                    <option>Biology</option>
+                    <option>Computer Science</option>
+                    <option>History</option>
+                    <option>Geography</option>
+                    <option>English Literature</option>
+                    <option>Economics</option>
+                    <option>Psychology</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="taskDifficulty">Difficulty</label>
+
+                <select id="taskDifficulty" required>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+
+                <label for="estimatedTime">Estimated time (minutes)</label>
+
+                <input
+                    type="number"
+                    id="estimatedTime"
+                    min="1"
+                    max="10080"
+                    value="30"
+                    required
+                >
+
+                <label for="taskDeadline">Deadline (optional)</label>
+
+                <input type="date" id="taskDeadline">
+
+                <div class="modal-actions">
+
+                    <button type="button"
+                            id="cancelTaskButton"
+                            class="secondary-button">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            id="saveTaskButton"
+                            class="primary-button">
+                        Save Task
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <script src="js/app.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local JSON data and legacy files
+*.json
+
+# Development tools
+.vscode/
+
+# Testing and temporary files
+.pytest_cache/
+.coverage
+*.log
+.DS_Store
+Thumbs.db
+# Legacy migration notes
+studyos_legacy_migration.txt
