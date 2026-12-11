@@ -15,7 +15,7 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 if not SECRET_KEY:
-    raise RuntimeError("SECRET_KEY is missing from backend/.env")
+    raise RuntimeError("SECRET_KEY is missing from environment variables.")
 
 
 # ==========================================
@@ -23,7 +23,6 @@ if not SECRET_KEY:
 # ==========================================
 
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
-
 IS_PRODUCTION = ENVIRONMENT.lower() == "production"
 
 
@@ -36,8 +35,22 @@ DATABASE_CONFIG = {
     "user": os.getenv("DB_USER", "root"),
     "password": os.getenv("DB_PASSWORD", ""),
     "database": os.getenv("DB_NAME", "studyos_db"),
-    "port": int(os.getenv("DB_PORT", "3306"))
+    "port": int(os.getenv("DB_PORT", "3306")),
+    "connection_timeout": 15
 }
+
+# TiDB Cloud requires secure TLS connections.
+if IS_PRODUCTION:
+    DATABASE_CONFIG.update({
+        "ssl_verify_cert": True,
+        "ssl_verify_identity": True
+    })
+
+    # Optional CA certificate path, if supplied.
+    DB_SSL_CA = os.getenv("DB_SSL_CA")
+
+    if DB_SSL_CA:
+        DATABASE_CONFIG["ssl_ca"] = DB_SSL_CA
 
 
 # ==========================================
@@ -63,6 +76,11 @@ RESEND_FROM_EMAIL = os.getenv(
     "RESEND_FROM_EMAIL",
     "onboarding@resend.dev"
 )
+
+
+# ==========================================
+# FRONTEND URL
+# ==========================================
 
 FRONTEND_URL = os.getenv(
     "FRONTEND_URL",
