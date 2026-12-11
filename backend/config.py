@@ -46,7 +46,6 @@ if IS_PRODUCTION:
         "ssl_verify_identity": True
     })
 
-    # Optional CA certificate path, if supplied.
     DB_SSL_CA = os.getenv("DB_SSL_CA")
 
     if DB_SSL_CA:
@@ -62,7 +61,11 @@ GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
 
 GOOGLE_REDIRECT_URI = os.getenv(
     "GOOGLE_REDIRECT_URI",
-    "http://127.0.0.1:5000/api/auth/google/callback"
+    (
+        "https://studyos-api-6jeo.onrender.com/api/auth/google/callback"
+        if IS_PRODUCTION
+        else "http://127.0.0.1:5000/api/auth/google/callback"
+    )
 )
 
 
@@ -84,8 +87,12 @@ RESEND_FROM_EMAIL = os.getenv(
 
 FRONTEND_URL = os.getenv(
     "FRONTEND_URL",
-    "http://127.0.0.1:5500"
-)
+    (
+        "https://studyos-um0z.onrender.com"
+        if IS_PRODUCTION
+        else "http://127.0.0.1:5500"
+    )
+).rstrip("/")
 
 
 # ==========================================
@@ -96,6 +103,8 @@ SESSION_CONFIG = {
     "SECRET_KEY": SECRET_KEY,
     "PERMANENT_SESSION_LIFETIME": timedelta(days=7),
     "SESSION_COOKIE_HTTPONLY": True,
-    "SESSION_COOKIE_SAMESITE": "Lax",
+    "SESSION_COOKIE_SAMESITE": (
+        "None" if IS_PRODUCTION else "Lax"
+    ),
     "SESSION_COOKIE_SECURE": IS_PRODUCTION
 }
