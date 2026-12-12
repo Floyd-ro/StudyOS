@@ -20,6 +20,12 @@ from config import (
 from urllib.parse import urlencode
 from db import get_db_connection, test_db_connection
 
+import os
+
+FRONTEND_URL = os.getenv(
+    "FRONTEND_URL",
+    "https://studyos-um0z.onrender.com"
+).rstrip("/")
 
 app = Flask(__name__)
 app.config.update(SESSION_CONFIG)
@@ -467,9 +473,7 @@ def google_callback():
         session["user_id"] = user_id
         session.permanent = True
 
-        return redirect(
-            FRONTEND_URL.rstrip("/") + "/frontend/index.html"
-        )
+        return redirect(FRONTEND_URL.rstrip("/") + "/index.html")
 
     except IntegrityError as error:
         print("Google account conflict:", error)
