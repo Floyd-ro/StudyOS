@@ -33,7 +33,7 @@ def send_reset_email(email, token):
 
     reset_url = (
         f"{FRONTEND_URL.rstrip('/')}"
-        f"/frontend/reset-password.html"
+        f"/reset-password.html"
         f"?token={quote(token)}"
     )
 
