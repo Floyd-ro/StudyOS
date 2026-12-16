@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyOS | Help & Guide</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/notifications.css">
+
+    <style>
+        .help-layout {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+            margin-top: 30px;
+        }
+
+        .help-sidebar {
+            position: sticky;
+            top: 25px;
+            background: var(--sidebar, #17182d);
+            color: white;
+            padding: 22px;
+            border-radius: 16px;
+        }
+
+        .help-sidebar h3 {
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .help-sidebar a {
+            display: block;
+            color: #c9c7dc;
+            text-decoration: none;
+            padding: 10px;
+            margin: 4px 0;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .help-sidebar a:hover {
+            background: rgba(255,255,255,.12);
+            color: white;
+        }
+
+        .help-content {
+            min-width: 0;
+        }
+
+        .help-hero {
+            background: linear-gradient(120deg, #7565e8, #5946c6);
+            color: white;
+            border-radius: 18px;
+            padding: 35px;
+            margin-bottom: 25px;
+        }
+
+        .help-hero .eyebrow {
+            color: #e4dfff;
+        }
+
+        .help-hero h2 {
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        .help-hero p {
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .help-search {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #dedee9;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-bottom: 25px;
+            background: var(--card-bg, white);
+            color: var(--text, #24253b);
+        }
+
+        .help-section {
+            scroll-margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .help-card {
+            background: var(--card-bg, white);
+            color: var(--text, #24253b);
+            border: 1px solid var(--border, #e9e9f1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 15px;
+        }
+
+        .help-card h3 {
+            margin: 0 0 12px;
+            font-size: 19px;
+        }
+
+        .help-card h4 {
+            margin: 20px 0 8px;
+            font-size: 15px;
+        }
+
+        .help-card p,
+        .help-card li {
+            line-height: 1.75;
+            font-size: 14px;
+            color: var(--muted, #77778b);
+        }
+
+        .help-card ul,
+        .help-card ol {
+            padding-left: 22px;
+        }
+
+        .help-card li {
+            margin-bottom: 7px;
+        }
+
+        .help-tag {
+            display: inline-block;
+            background: #eeeaff;
+            color: #6553d4;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .help-tip {
+            background: #f2f0ff;
+            border-left: 4px solid #7565e8;
+            padding: 13px 16px;
+            border-radius: 7px;
+            margin-top: 15px;
+            color: #51449e;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .help-contact {
+            text-align: center;
+            background: #17182d;
+            color: white;
+            padding: 35px 25px;
+            border-radius: 17px;
+            margin-bottom: 25px;
+        }
+
+        .help-contact p {
+            color: #c9c7dc;
+            line-height: 1.7;
+        }
+
+        .help-contact a {
+            color: #c5baff;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .contact-buttons a {
+            display: inline-block;
+            background: #7565e8;
+            color: white;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .contact-buttons a:hover {
+            background: #6252d5;
+        }
+
+        .help-footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--muted, #85859a);
+            font-size: 12px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border, #e9e9f1);
+            padding: 15px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item summary {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .faq-item p {
+            margin-top: 10px;
+        }
+
+        .no-results {
+            display: none;
+            padding: 20px;
+            text-align: center;
+            color: var(--muted, #77778b);
+        }
+
+        @media (max-width: 850px) {
+            .help-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .help-sidebar {
+                position: static;
+            }
+
+            .help-sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .help-sidebar a {
+                width: auto;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .help-hero {
+                padding: 25px;
+            }
+
+            .help-hero h2 {
+                font-size: 24px;
+            }
+
+            .help-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <h2 class="logo">Study<span>OS.</span></h2>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="index.html#tasksSection">My Tasks</a>
+            <a href="index.html#subjectAnalytics">Subjects</a>
+            <a href="index.html#statsSection">Study Analytics</a>
+            <a href="index.html#deadlinesSection">Deadlines</a>
+            <a href="index.html#settingsSection">Settings</a>
+            <a href="help.html" class="active">Help & Guide</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>YOUR PERSONAL STUDY SPACE</p>
+            <h3>Stay focused. Keep growing.</h3>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">STUDYOS SUPPORT</p>
+                <h1>Help & Guide</h1>
+                <p>Everything you need to make the most of StudyOS.</p>
+            </div>
+        </header>
+
+        <div class="help-layout">
+
+            <aside class="help-sidebar">
+
+                <h3>Guide Contents</h3>
+
+                <nav>
+                    <a href="#getting-started">Getting Started</a>
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="#tasks">Managing Tasks</a>
+                    <a href="#subjects">Subjects</a>
+                    <a href="#analytics">Study Analytics</a>
+                    <a href="#deadlines">Deadlines</a>
+                    <a href="#settings">Settings</a>
+                    <a href="#account">Account Help</a>
+                    <a href="#faq">FAQs</a>
+                    <a href="#contact">Contact & Feedback</a>
+                </nav>
+
+            </aside>
+
+            <div class="help-content">
+
+                <!-- HERO -->
+
+                <section class="help-hero">
+                    <p class="eyebrow">WELCOME TO STUDYOS</p>
+
+                    <h2>Your guide to smarter studying.</h2>
+
+                    <p>
+                        New to StudyOS? This guide will walk you through
+                        managing your study tasks, understanding your
+                        progress and making the most of your learning space.
+                    </p>
+                </section>
+
+                <!-- SEARCH -->
+
+                <input
+                    type="search"
+                    id="helpSearch"
+                    class="help-search"
+                    placeholder="Search the guide..."
+                    aria-label="Search help topics"
+                >
+
+                <p id="noResults" class="no-results">
+                    No matching help topics found. Try another search.
+                </p>
+
+                <!-- GETTING STARTED -->
+
+                <section class="help-section" id="getting-started"
+                         data-search="getting started registration login register account">
+
+                    <div class="help-card">
+
+                        <span class="help-tag">01 · GETTING STARTED</span>
+
+                        <h3>Welcome to StudyOS</h3>
+
+                        <p>
+                            StudyOS is your personal study companion.
+                            It helps you organize academic tasks, monitor
+                            your workload and understand your study progress.
+                        </p>
+
+                        <h4>Creating an account</h4>
+
+                        <ol>
+                            <li>Open the StudyOS website.</li>
+                            <li>Select the Register option.</li>
+                            <li>Enter your username, email address and password.</li>
+                            <li>Submit the registration form.</li>
+                            <li>Log in using your new account.</li>
+                        </ol>
+
+                        <h4>Logging in</h4>
+
+                        <ol>
+                            <li>Open the Login page.</li>
+                            <li>Enter your registered credentials, or use Google login if available.</li>
+                            <li>Access your personal dashboard.</li>
+                        </ol>
+
+                    </div>
+
+                </section>
+
+                <!-- DASHBOARD -->
+
+                <section class="help-section" id="dashboard"
+                         data-search="dashboard overview total tasks completed pending progress">
+
+                    <div class="help-card">
+
+                        <span class="help-tag">02 · DASHBOARD</span>
+
+                        <h3>Understanding your dashboard</h3>
+
+                        <p>
+                            The dashboard gives you an overview of your
+                            academic workload and progress.
+                        </p>
+
+                        <h4>Overview statistics</h4>
+
+                        <ul>
+                            <li><strong>Total Tasks:</strong> The number of tasks in your account.</li>
+                            <li><strong>Completed:</strong> Tasks you have marked as complete.</li>
+                            <li><strong>Pending:</strong> Tasks that are still unfinished.</li>
+                            <li><strong>Progress:</strong> Your overall task completion percentage.</li>
+                        </ul>
+
+                        <div class="help-tip">
+                            Tip: Check your dashboard regularly to keep track
+                            of your workload.
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- TASK MANAGEMENT -->
+
+                <section class="help-section" id="tasks"
+                         data-search="tasks add create edit update delete complete finish search filter pending completed difficulty estimated time">
+
+                    <div class="help-card">
+
+                        <span class="help-tag">03 · TASK MANAGEMENT</span>
+
+                        <h3>Managing your study tasks</h3>
+
+                        <p>
+                            The My Tasks section allows you to organize
+                            your academic workload.
+                        </p>
+
+                        <h4>Adding a task</h4>
+
+                        <ol>
+                            <li>Navigate to My Tasks.</li>
+                            <li>Click the <strong>+ Add Task</strong> button.</li>
+                            <li>Enter a task name.</li>
+                            <li>Select the relevant subject.</li>
+                            <li>Choose its difficulty: Easy, Medium or Hard.</li>
+                            <li>Enter the estimated study time in minutes.</li>
+                            <li>Optionally select a deadline.</li>
+                            <li>Click Save Task.</li>
+                        </ol>
+
+                        <h4>Editing a task</h4>
+
+                        <ol>
+                            <li>Find the task you want to change.</li>
+                            <li>Click its Edit option.</li>
+                            <li>Update the required information.</li>
+                            <li>Save your changes.</li>
+                        </ol>
+
+                        <h4>Completing a task</h4>
+
+                        <ol>
+                            <li>Locate the task in your task list.</li>
+                            <li>Click the completion option.</li>
+                            <li>Your dashboard statistics will update.</li>
+                        </ol>
+
+                        <h4>Deleting a task</h4>
+
+                        <ol>
+                            <li>Find the task you no longer need.</li>
+                            <li>Select Delete.</li>
+                            <li>Confirm the action if prompted.</li>
+                        </ol>
+
+                        <h4>Searching and filtering</h4>
+
+                        <ul>
+                            <li>Use the search bar to find tasks by name.</li>
+                            <li>Choose All Tasks to see everything.</li>
+                            <li>Choose Pending to view unfinished tasks.</li>
+                            <li>Choose Completed to view finished tasks.</li>
+                        </ul>
+
+                        <div class="help-tip">
+                            Tip: Give your tasks clear names and realistic
+                            estimated study times to make planning easier.
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- SUBJECTS -->
+
+                <section class="help-section" id="subjects"
+                         data-search="subjects physics chemistry mathematics biology computer science history geography economics psychology">
+
+                    <div class="help-card">
+
+                        <span class="help-tag">04 · SUBJECTS</span>
+
+                        <h3>Organizing by subject</h3>
+
+                        <p>
+                            StudyOS allows you to assign tasks to different
+                            academic subjects.
+                        </p>
+
+                        <p>Available subjects include:</p>
+
+                        <ul>
+                            <li>Physics</li>
+                            <li>Chemistry</li>
+                            <li>Mathematics</li>
+                            <li>Biology</li>
+                            <li>Computer Science</li>
+                            <li>History</li>
+                            <li>Geography</li>
+                            <li>English Literature</li>
+                            <li>Economics</li>
+                            <li>Psychology</li>
+                            <li>Other</li>
+                        </ul>
+
+                        <p>
+                            Your subject analytics help you understand
+                            how your tasks are distributed across subjects.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- ANALYTICS -->
+
+                <section class="help-section" id="analytics"
+                         data-search="analytics study time completion rate difficulty breakdown insights productivity statistics performance">
+
+                    <div class="help-card">
+
+                        <span class="help-tag">05 · STUDY ANALYTICS</span>
+
+                        <h3>Understanding your study analytics</h3>
+
+                        <p>
+                            Study Analytics provides a summary of your
+                            task activity and academic workload.
+                        </p>
+
+                        <h4>Total Study Time</h4>
+
+                        <p>
+                            Displays the total estimated time across
+                            your study tasks.
+                        </p>
+
+                        <h4>Completion Rate</h4>
+
+                        <p>
+                            Shows the percentage of your tasks that
+                            have been completed.
+                        </p>
+
+                        <h4>Tasks by Subject</h4>
+
+                        <p>
+                            Displays how your tasks are distributed
+                            across different subjects.
+                        </p>
+
+                        <h4>Difficulty Breakdown</h4>
+
+                        <p>
+                            Shows the distribution of Easy, Medium
+                            and Hard tasks.
+                        </p>
+
+                        <h4>Task Completion</h4>
+
+                        <p>
+                            Compares your completed tasks with your
+                            pending tasks.
+                        </p>
+
+                        <h4>Your Study Insights</h4>
+
+                        <p>
+                            Provides a personalized summary of your
+                            study activity and productivity.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- DEADLINES -->
+
+                <section class="help-section" id="deadlines"
+                         data-search="deadlines overdue today upcoming seven days priorities recommendations">
+
+                    <div class="help-card">
+
+                        <span class="help-tag">06 · DEADLINES</span>
+
+                        <h3>Deadlines & Smart Priorities</h3>
+
+                        <p>
+                            The deadline section helps you identify
+                            tasks that need attention.
+                        </p>
+
+                        <h4>Deadline summaries</h4>
+
+                        <ul>
+                            <li><strong>Overdue:</strong> Tasks whose deadlines have passed.</li>
+                            <li><strong>Due Today:</strong> Tasks scheduled for today.</li>
+                            <li><strong>Due in 7 Days:</strong> Tasks approaching their deadlines.</li>
+                        </ul>
+
+                        <h4>Upcoming Deadlines</h4>
+
+                        <p>
+                            View the tasks that are approaching their
+                            deadlines.
+                        </p>
+
+                        <h4>Smart Study Priorities</h4>
+
+                        <p>
+                            Review the recommendations to help decide
+                            which tasks need your attention next.
+                        </p>
+
+                        <div class="help-tip">
+                            Tip: Add deadlines when creating tasks so
+                            StudyOS can help you stay organized.
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- SETTINGS -->
+
+                <section class="help-section" id="settings"
+                         data-search="settings personalization username email theme dark light notifications browser save preferences">
+
+                    <div class="help-card">
+
+                        <span class="help-tag">07 · SETTINGS</span>
+
+                        <h3>Personalizing StudyOS</h3>
+
+                        <p>
+                            The Settings section allows you to manage
+                            your account information and preferences.
+                        </p>
+
+                        <h4>Account Information</h4>
+
+                        <ul>
+                            <li>View your registered email address.</li>
+                            <li>View your account creation date.</li>
+                            <li>Update your username using the Update button.</li>
+                        </ul>
+
+                        <h4>Appearance</h4>
+
+                        <p>
+                            Choose between Light Mode and Dark Mode
+                            using the theme preference selector.
+                        </p>
+
+                        <h4>Browser Notifications</h4>
+
+                        <p>
+                            Enable browser notifications to receive
+                            study reminders and deadline alerts while
+                            StudyOS is open.
+                        </p>
+
+                        <p>
+                            Your browser must also grant notification
+                            permission for alerts to appear.
+                        </p>
+
+                        <h4>Saving preferences</h4>
+
+                        <p>
+                            After changing your theme or notification
+                            preferences, click Save Settings.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- ACCOUNT -->
+
+                <section class="help-section" id="account"
+                         data-search="account login logout password forgot reset password google authentication security">
+
+                    <div class="help-card">
+
+                        <span class="help-tag">08 · ACCOUNT HELP</span>
+
+                        <h3>Managing your account</h3>
+
+                        <h4>Forgot your password?</h4>
+
+                        <ol>
+                            <li>Open the Login page.</li>
+                            <li>Select Forgot Password.</li>
+                            <li>Enter your registered email address.</li>
+                            <li>Follow the password reset instructions sent to your email.</li>
+                            <li>Use your new password to log in.</li>
+                        </ol>
+
+                        <h4>Logging out</h4>
+
+                        <p>
+                            Click Log Out on your dashboard to securely
+                            end your current session.
+                        </p>
+
+                        <h4>Google login</h4>
+
+                        <p>
+                            If Google login is available on your login
+                            page, you can use your Google account to
+                            access StudyOS.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- FAQ -->
+
+                <section class="help-section" id="faq"
+                         data-search="faq frequently asked questions problems errors tasks notifications login">
+
+                    <div class="help-card">
+
+                        <span class="help-tag">09 · COMMON QUESTIONS</span>
+
+                        <h3>Frequently Asked Questions</h3>
+
+                        <details class="faq-item">
+                            <summary>Why are my tasks not appearing?</summary>
+                            <p>
+                                Check that you are logged into the correct
+                                account and refresh the dashboard.
+                                If the problem continues, contact support.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>Why are browser notifications not working?</summary>
+                            <p>
+                                Make sure notifications are enabled in
+                                StudyOS settings and that your browser
+                                has granted notification permission.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>Can I edit a task after creating it?</summary>
+                            <p>
+                                Yes. Find the task in My Tasks, select
+                                Edit, update its information and save.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>Can I add a deadline to every task?</summary>
+                            <p>
+                                Deadlines are optional. You can create
+                                tasks without assigning a deadline.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>Why is my completion percentage zero?</summary>
+                            <p>
+                                Your completion percentage is based on
+                                completed tasks. Mark a task as complete
+                                to update your progress.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>Can I use StudyOS in Dark Mode?</summary>
+                            <p>
+                                Yes. Open Settings, choose Dark Mode
+                                and save your preferences.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>Who should I contact if something goes wrong?</summary>
+                            <p>
+                                You can contact the StudyOS developer
+                                using the email options below.
+                            </p>
+                        </details>
+
+                    </div>
+
+                </section>
+
+                <!-- CONTACT -->
+
+                <section class="help-section" id="contact"
+                         data-search="contact email feedback reviews suggestions bugs report developer support">
+
+                    <div class="help-contact">
+
+                        <p class="eyebrow">WE VALUE YOUR FEEDBACK</p>
+
+                        <h2>Help us improve StudyOS.</h2>
+
+                        <p>
+                            Have a suggestion, found a bug or simply
+                            want to share your experience?
+                            We'd love to hear from you.
+                        </p>
+
+                        <p>
+                            <strong>Contact:</strong><br>
+                            <a href="mailto:floydeljeevdas@gmail.com">
+                                floydeljeevdas@gmail.com
+                            </a>
+                        </p>
+
+                        <div class="contact-buttons">
+
+                            <a href="mailto:floydeljeevdas@gmail.com?subject=StudyOS%20Feedback">
+                                Share Feedback
+                            </a>
+
+                            <a href="mailto:floydeljeevdas@gmail.com?subject=StudyOS%20Bug%20Report">
+                                Report a Bug
+                            </a>
+
+                            <a href="mailto:floydeljeevdas@gmail.com?subject=StudyOS%20General%20Enquiry">
+                                General Enquiry
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <footer class="help-footer">
+                    <p>StudyOS · Your personalized study companion.</p>
+                    <p>Thank you for being part of StudyOS.</p>
+                    <p>
+                        <a href="index.html">Return to Dashboard</a>
+                    </p>
+                </footer>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        // HELP GUIDE SEARCH
+
+        const searchInput = document.getElementById("helpSearch");
+        const helpSections = document.querySelectorAll(".help-section");
+        const noResults = document.getElementById("noResults");
+
+        searchInput.addEventListener("input", function () {
+
+            const searchTerm = this.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            helpSections.forEach(section => {
+
+                const content = section.innerText.toLowerCase();
+                const keywords = (
+                    section.dataset.search || ""
+                ).toLowerCase();
+
+                const matches =
+                    content.includes(searchTerm) ||
+                    keywords.includes(searchTerm);
+
+                section.style.display = matches ? "" : "none";
+
+                if (matches) {
+                    visibleCount++;
+                }
+
+            });
+
+            noResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        });
+    </script>
+
+</body>
+</html>
